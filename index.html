@@ -158,7 +158,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const prodsRef = collection(db, "productos");
-        const configRef = doc(db, "configuracion", "seguridad");
+        const configRef = doc(db, "configuracion", "admin");
 
         window.allProducts = [];
         window.activeWA = "";
@@ -168,8 +168,9 @@
             configRef,
             (s) => {
                 if (s.exists()) {
-                    window.activeWA = s.data().whatsapp || "";
-                    window.currentPass = s.data().pass || "1234";
+                    const data = s.data();
+                    window.activeWA = data.whatsapp || "";
+                    window.currentPass = data.password || data.pass || "1234";
                     const waInput = document.getElementById("globalWhatsAppInput");
                     if (waInput) waInput.value = window.activeWA;
                 }
@@ -196,7 +197,7 @@
                 return alert("La contraseña debe tener al menos 4 caracteres");
             }
             try {
-                await setDoc(configRef, { pass: newPass }, { merge: true });
+                await setDoc(configRef, { password: newPass }, { merge: true });
                 document.getElementById("newPassInput").value = "";
                 alert("Contraseña actualizada");
             } catch (err) {
@@ -206,7 +207,11 @@
         };
 
         window.accessAdmin = () => {
-            if (prompt("Pass:") === window.currentPass) {
+            const entered = prompt("Pass:");
+            if (entered === null) return;
+
+            const expected = String(window.currentPass ?? "1234").trim();
+            if (entered.trim() === expected) {
                 document.getElementById("adminPanel").classList.remove("hidden");
                 toggleMenu();
             } else {
@@ -258,7 +263,6 @@
 
                 const persist = async (imgBase64) => {
                     if (imgBase64) {
-                        // Firestore limita cada documento a 1 MB (1,048,576 bytes)
                         const byteLength = new Blob([imgBase64]).size;
                         if (byteLength > 950000) {
                             throw new Error("La imagen es demasiado grande para Firestore (usa una menor a ~700 KB).");
