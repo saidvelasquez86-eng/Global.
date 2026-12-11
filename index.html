@@ -5,100 +5,249 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>GLOBAL | Tienda Pro</title>
+    <title>GLOBAL | Tienda Navideña</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        .product-card img { width: 100%; height: 180px; object-fit: contain; background: #ffffff; padding: 5px; }
-        .product-card { border: 1px solid #e5e7eb; transition: 0.3s; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; }
-        #sideMenu { transition: 0.3s; left: -100%; z-index: 1000; }
-        #sideMenu.active { left: 0; }
-        .amazon-gradient { background: #131921; }
+        /* ===== ESTILO NAVIDEÑO ===== */
+        :root {
+            --navidad-rojo: #c41e3a;
+            --navidad-verde: #0b6b3a;
+            --navidad-dorado: #d4af37;
+            --navidad-crema: #fff8f0;
+        }
 
-        /* DISEÑO DEL ZOOM DEL PRODUCTO */
-        #productModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 4000; align-items: center; justify-content: center; padding: 20px; }
+        body {
+            background: linear-gradient(180deg, #0f2a1a 0%, #1a472a 40%, #0f2a1a 100%);
+            background-attachment: fixed;
+        }
+
+        /* Nieve cayendo */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1.5px 1.5px at 50px 160px, #fff, transparent),
+                radial-gradient(2px 2px at 90px 40px, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1.5px 1.5px at 130px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.7), transparent);
+            background-size: 200px 200px;
+            animation: nieve 12s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes nieve {
+            0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+            100% { background-position: 40px 200px, -30px 180px, 20px 220px, -50px 160px, 30px 240px, -20px 200px; }
+        }
+
+        .product-card img { 
+            width: 100%; 
+            height: 180px; 
+            object-fit: contain; 
+            background: #ffffff; 
+            padding: 8px; 
+            border-bottom: 3px solid var(--navidad-dorado);
+        }
+
+        .product-card { 
+            border: 2px solid #1a5c36; 
+            transition: 0.3s; 
+            background: linear-gradient(180deg, #ffffff 0%, #fff8f0 100%); 
+            border-radius: 16px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25), 0 0 0 1px rgba(212,175,55,0.3); 
+            cursor: pointer; 
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(196,30,58,0.3), 0 0 0 2px var(--navidad-dorado);
+            border-color: var(--navidad-rojo);
+        }
+
+        #sideMenu { 
+            transition: 0.3s; 
+            left: -100%; 
+            z-index: 1000; 
+            background: linear-gradient(180deg, #1a0a0a 0%, #2d0f0f 50%, #1a0a0a 100%) !important;
+            border-right: 3px solid var(--navidad-dorado);
+        }
+        #sideMenu.active { left: 0; }
+
+        .amazon-gradient { 
+            background: linear-gradient(90deg, #8b0000 0%, #c41e3a 40%, #8b0000 100%);
+            border-bottom: 3px solid var(--navidad-dorado);
+        }
+
+        /* Modal producto */
+        #productModal { 
+            display: none; 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(10,20,15,0.85); 
+            z-index: 4000; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px; 
+        }
         #productModal.active { display: flex; }
+
+        #productModal .bg-white {
+            background: linear-gradient(180deg, #fff8f0 0%, #ffffff 100%) !important;
+            border: 3px solid var(--navidad-dorado);
+            box-shadow: 0 0 40px rgba(196,30,58,0.4);
+        }
+
+        /* Botones navideños */
+        .btn-navidad {
+            background: linear-gradient(180deg, #e8b923 0%, #d4af37 100%) !important;
+            color: #1a0a0a !important;
+            border: 2px solid #a67c00;
+            box-shadow: 0 3px 0 #8b6914;
+        }
+        .btn-navidad:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #8b6914;
+        }
+
+        .btn-verde-navidad {
+            background: linear-gradient(180deg, #0d8a4a 0%, #0b6b3a 100%) !important;
+            color: white !important;
+            border: 2px solid #08502c;
+        }
+
+        /* Header logo */
+        .logo-navidad {
+            text-shadow: 0 0 10px rgba(212,175,55,0.6), 2px 2px 0 #8b0000;
+        }
+
+        /* Carrito */
+        #cartModal {
+            background: linear-gradient(180deg, #fff8f0 0%, #ffffff 100%) !important;
+            border-left: 4px solid var(--navidad-rojo);
+        }
+
+        /* Admin panel */
+        #adminPanel {
+            border: 3px solid var(--navidad-rojo) !important;
+            background: linear-gradient(180deg, #fff8f0 0%, #ffffff 100%) !important;
+        }
+
+        /* Historial */
+        #historyView .border-l-4 {
+            border-left-color: var(--navidad-rojo) !important;
+        }
+
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a472a; }
+        ::-webkit-scrollbar-thumb { background: var(--navidad-rojo); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a01830; }
+
+        /* Decoración de esquina */
+        .corner-deco {
+            position: relative;
+        }
+        .corner-deco::after {
+            content: "🎄";
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 20px;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+        }
     </style>
 </head>
-<body class="bg-gray-50 font-sans text-slate-900">
+<body class="font-sans text-slate-900">
 
+    <!-- Modal Producto -->
     <div id="productModal" onclick="closeProductModal(event)">
         <div class="bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
-            <button type="button" onclick="closeProductModal(null)" class="absolute top-4 right-4 bg-black/50 text-white w-10 h-10 rounded-full text-xl z-10">✕</button>
+            <button type="button" onclick="closeProductModal(null)" class="absolute top-4 right-4 bg-red-700 text-white w-10 h-10 rounded-full text-xl z-10 shadow-lg">✕</button>
             <div class="bg-white p-4">
-                <img id="modalImg" src="" alt="" class="w-full h-64 object-contain mb-4">
-                <h2 id="modalTitle" class="text-2xl font-black uppercase mb-2"></h2>
+                <img id="modalImg" src="" alt="" class="w-full h-64 object-contain mb-4 rounded-xl border-2 border-amber-300">
+                <h2 id="modalTitle" class="text-2xl font-black uppercase mb-2 text-red-800"></h2>
                 <div class="flex justify-between items-center mb-4">
-                    <span id="modalPrice" class="text-3xl font-black text-slate-900"></span>
+                    <span id="modalPrice" class="text-3xl font-black text-red-700"></span>
                     <span id="modalStock" class="font-bold px-3 py-1 rounded-full text-xs"></span>
                 </div>
-                <div class="border-t pt-4">
-                    <p class="text-gray-500 text-xs font-black uppercase mb-2">Descripción:</p>
+                <div class="border-t border-amber-200 pt-4">
+                    <p class="text-red-600 text-xs font-black uppercase mb-2">🎁 Descripción:</p>
                     <p id="modalDesc" class="text-sm text-gray-700 leading-relaxed max-h-40 overflow-y-auto"></p>
                 </div>
-                <button type="button" id="modalAddBtn" class="w-full bg-yellow-400 text-black font-black py-4 rounded-xl mt-6 uppercase">Añadir al Carrito</button>
+                <button type="button" id="modalAddBtn" class="w-full bg-yellow-400 text-black font-black py-4 rounded-xl mt-6 uppercase btn-navidad">🎄 Añadir al Carrito</button>
             </div>
         </div>
     </div>
 
-    <div id="sideMenu" class="fixed top-0 h-full w-72 bg-slate-900 text-white p-5 shadow-2xl z-[2000]">
-        <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4 text-yellow-500 font-black text-2xl italic">
-            GLOBAL
-            <button type="button" onclick="toggleMenu()" class="text-white text-3xl">×</button>
+    <!-- Menú lateral -->
+    <div id="sideMenu" class="fixed top-0 h-full w-72 text-white p-5 shadow-2xl z-[2000]">
+        <div class="flex justify-between items-center mb-6 border-b border-amber-600/50 pb-4 text-amber-400 font-black text-2xl italic">
+            <span>🎄 GLOBAL</span>
+            <button type="button" onclick="toggleMenu()" class="text-white text-3xl hover:text-red-400">×</button>
         </div>
         <nav class="space-y-4 font-bold">
-            <button type="button" onclick="showView('catalog')" class="w-full text-left p-3 hover:bg-slate-800 rounded-lg flex items-center gap-3 text-sm uppercase">
-                <i class="fas fa-home text-yellow-500"></i> Inicio
+            <button type="button" onclick="showView('catalog')" class="w-full text-left p-3 hover:bg-red-900/40 rounded-lg flex items-center gap-3 text-sm uppercase border border-transparent hover:border-amber-500/30">
+                <i class="fas fa-home text-amber-400"></i> Inicio
             </button>
-            <button type="button" onclick="showView('history')" class="w-full text-left p-3 hover:bg-slate-800 rounded-lg flex items-center gap-3 text-sm uppercase">
-                <i class="fas fa-history text-yellow-500"></i> Mis Pedidos
+            <button type="button" onclick="showView('history')" class="w-full text-left p-3 hover:bg-red-900/40 rounded-lg flex items-center gap-3 text-sm uppercase border border-transparent hover:border-amber-500/30">
+                <i class="fas fa-history text-amber-400"></i> Mis Pedidos
             </button>
-            <div class="mt-6 p-4 bg-slate-800 rounded-xl">
-                <textarea id="manualAddress" placeholder="Dirección..." class="w-full bg-slate-700 text-white p-2 rounded text-xs h-16 outline-none border border-slate-600"></textarea>
+            <div class="mt-6 p-4 bg-red-950/60 rounded-xl border border-amber-700/40">
+                <p class="text-amber-400 text-[10px] font-bold mb-2 uppercase">🏠 Dirección de entrega</p>
+                <textarea id="manualAddress" placeholder="Escribe tu dirección..." class="w-full bg-red-900/40 text-white p-2 rounded text-xs h-16 outline-none border border-amber-700/30 focus:border-amber-500"></textarea>
             </div>
-            <button type="button" onclick="accessAdmin()" class="w-full text-left p-3 text-red-400 mt-10 border-t border-gray-800 pt-6 flex items-center gap-3 text-xs uppercase">
+            <button type="button" onclick="accessAdmin()" class="w-full text-left p-3 text-red-300 mt-10 border-t border-amber-800/40 pt-6 flex items-center gap-3 text-xs uppercase hover:text-red-200">
                 <i class="fas fa-lock"></i> Admin
             </button>
         </nav>
     </div>
 
+    <!-- Header -->
     <header class="amazon-gradient text-white sticky top-0 z-50 p-4 shadow-xl">
         <div class="max-w-6xl mx-auto flex justify-between items-center mb-3">
-            <button type="button" onclick="toggleMenu()" class="text-2xl"><i class="fas fa-bars"></i></button>
-            <h1 class="text-2xl font-black text-yellow-500 italic">GLOBAL</h1>
-            <div onclick="toggleCart()" class="relative cursor-pointer">
+            <button type="button" onclick="toggleMenu()" class="text-2xl hover:text-amber-300 transition"><i class="fas fa-bars"></i></button>
+            <h1 class="text-2xl font-black text-amber-300 italic logo-navidad">🎄 GLOBAL</h1>
+            <div onclick="toggleCart()" class="relative cursor-pointer hover:scale-110 transition">
                 <i class="fas fa-shopping-cart text-2xl"></i>
-                <span id="cartCount" class="absolute -top-2 -right-2 bg-yellow-500 text-black font-black rounded-full px-1.5 text-[10px]">0</span>
+                <span id="cartCount" class="absolute -top-2 -right-2 bg-amber-400 text-red-900 font-black rounded-full px-1.5 text-[10px] shadow">0</span>
             </div>
         </div>
-        <input type="text" id="searchInput" onkeyup="renderLocalProducts()" placeholder="Buscar..." class="w-full p-3 rounded-xl text-black outline-none border-none">
+        <input type="text" id="searchInput" onkeyup="renderLocalProducts()" placeholder="🔍 Buscar regalos..." class="w-full p-3 rounded-xl text-black outline-none border-2 border-amber-400 focus:border-amber-300 shadow-inner">
     </header>
 
     <main class="max-w-6xl mx-auto p-4">
         <section id="catalogView">
+            <!-- Panel Admin -->
             <div id="adminPanel" class="hidden bg-white p-6 rounded-2xl shadow-2xl mb-8 border-2 border-yellow-500">
                 <div class="flex justify-between items-center mb-6">
-                    <h2 class="font-black italic uppercase">Configuración</h2>
-                    <button type="button" onclick="closeAdmin()" class="text-red-500">✕</button>
+                    <h2 class="font-black italic uppercase text-red-800">⚙️ Configuración</h2>
+                    <button type="button" onclick="closeAdmin()" class="text-red-500 text-xl">✕</button>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 border rounded-xl">
-                        <input type="text" id="globalWhatsAppInput" placeholder="WhatsApp (ej. 50588888888)" class="border p-2 rounded-lg text-sm">
-                        <button type="button" onclick="updateGlobalWhatsApp()" class="bg-green-600 text-white p-2 rounded-lg font-black text-xs">GUARDAR WA</button>
-                        <input type="password" id="newPassInput" placeholder="Pass Admin (mín. 4 caracteres)" class="border p-2 rounded-lg text-sm">
-                        <button type="button" onclick="updateAdminPass()" class="bg-blue-600 text-white p-2 rounded-lg font-black text-xs">GUARDAR PASS</button>
+                    <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl">
+                        <input type="text" id="globalWhatsAppInput" placeholder="WhatsApp (ej. 50588888888)" class="border-2 border-red-200 p-2 rounded-lg text-sm focus:border-red-400 outline-none">
+                        <button type="button" onclick="updateGlobalWhatsApp()" class="bg-green-600 text-white p-2 rounded-lg font-black text-xs hover:bg-green-700">GUARDAR WA</button>
+                        <input type="password" id="newPassInput" placeholder="Pass Admin (mín. 4 caracteres)" class="border-2 border-red-200 p-2 rounded-lg text-sm focus:border-red-400 outline-none">
+                        <button type="button" onclick="updateAdminPass()" class="bg-blue-600 text-white p-2 rounded-lg font-black text-xs hover:bg-blue-700">GUARDAR PASS</button>
                     </div>
                     <input type="hidden" id="editId">
-                    <input type="text" id="prodName" placeholder="Nombre" class="border p-3 rounded-lg w-full">
-                    <input type="number" id="prodPrice" placeholder="Precio" step="any" class="border p-3 rounded-lg">
-                    <select id="prodCurrency" class="border p-3 rounded-lg">
+                    <input type="text" id="prodName" placeholder="Nombre" class="border-2 border-amber-200 p-3 rounded-lg w-full focus:border-amber-400 outline-none">
+                    <input type="number" id="prodPrice" placeholder="Precio" step="any" class="border-2 border-amber-200 p-3 rounded-lg focus:border-amber-400 outline-none">
+                    <select id="prodCurrency" class="border-2 border-amber-200 p-3 rounded-lg focus:border-amber-400 outline-none">
                         <option value="C$">C$</option>
                         <option value="$">$</option>
                     </select>
-                    <input type="text" id="prodStock" placeholder="Stock (número o 'inf')" class="border p-3 rounded-lg w-full">
-                    <textarea id="prodDesc" placeholder="Descripción" class="border p-3 rounded-lg w-full md:col-span-2"></textarea>
-                    <input type="file" id="prodFile" accept="image/*" class="text-xs bg-gray-50 p-2 rounded-lg w-full">
-                    <button type="button" onclick="saveToFirebase()" id="saveBtn" class="md:col-span-2 bg-slate-900 text-yellow-500 p-4 rounded-xl font-black uppercase">GUARDAR PRODUCTO</button>
+                    <input type="text" id="prodStock" placeholder="Stock (número o 'inf')" class="border-2 border-amber-200 p-3 rounded-lg w-full focus:border-amber-400 outline-none">
+                    <textarea id="prodDesc" placeholder="Descripción" class="border-2 border-amber-200 p-3 rounded-lg w-full md:col-span-2 focus:border-amber-400 outline-none"></textarea>
+                    <input type="file" id="prodFile" accept="image/*" class="text-xs bg-amber-50 p-2 rounded-lg w-full border border-amber-200">
+                    <button type="button" onclick="saveToFirebase()" id="saveBtn" class="md:col-span-2 bg-slate-900 text-yellow-500 p-4 rounded-xl font-black uppercase hover:bg-red-900 transition">GUARDAR PRODUCTO</button>
                 </div>
                 <div class="mt-8 overflow-x-auto">
                     <table class="w-full text-[11px]">
@@ -106,30 +255,35 @@
                     </table>
                 </div>
             </div>
+
+            <!-- Grid de productos -->
             <div id="productGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
         </section>
 
+        <!-- Historial -->
         <section id="historyView" class="hidden">
             <div class="flex justify-between items-center mb-6">
-                <h2 class="text-xl font-black italic uppercase">Mis Pedidos</h2>
-                <button type="button" onclick="clearHistory()" class="bg-red-500 text-white px-4 py-2 rounded-lg font-black text-[10px]">BORRAR</button>
+                <h2 class="text-xl font-black italic uppercase text-amber-300">📦 Mis Pedidos</h2>
+                <button type="button" onclick="clearHistory()" class="bg-red-600 text-white px-4 py-2 rounded-lg font-black text-[10px] hover:bg-red-700 shadow">BORRAR</button>
             </div>
             <div id="historyList" class="space-y-4"></div>
         </section>
     </main>
 
+    <!-- Carrito -->
     <div id="cartModal" class="fixed right-0 top-0 h-full w-full md:w-80 bg-white shadow-2xl p-6 hidden z-[3000]">
-        <div class="flex justify-between items-center mb-6 border-b pb-4">
-            <span class="font-black">CARRITO</span>
-            <button type="button" onclick="toggleCart()" class="text-3xl">✕</button>
+        <div class="flex justify-between items-center mb-6 border-b border-red-200 pb-4">
+            <span class="font-black text-red-800">🛒 CARRITO</span>
+            <button type="button" onclick="toggleCart()" class="text-3xl text-red-600 hover:text-red-800">✕</button>
         </div>
         <div id="cartItems" class="space-y-4 overflow-y-auto h-[60vh]"></div>
-        <div class="absolute bottom-0 left-0 w-full p-6 border-t bg-gray-50 text-center">
-            <div id="totalContainer" class="text-xl font-black mb-6 italic">CARRITO VACÍO</div>
-            <button type="button" onclick="sendOrder()" class="w-full bg-green-600 text-white py-4 rounded-xl font-black uppercase">Enviar a WhatsApp</button>
+        <div class="absolute bottom-0 left-0 w-full p-6 border-t border-red-200 bg-red-50 text-center">
+            <div id="totalContainer" class="text-xl font-black mb-6 italic text-red-800">CARRITO VACÍO</div>
+            <button type="button" onclick="sendOrder()" class="w-full bg-green-600 text-white py-4 rounded-xl font-black uppercase btn-verde-navidad shadow-lg">🎄 Enviar a WhatsApp</button>
         </div>
     </div>
 
+    <!-- Scripts originales (sin cambios) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import {
@@ -360,7 +514,7 @@
                 addToCart(p.id);
                 closeProductModal(null);
             };
-            addBtn.className = `w-full font-black py-4 rounded-xl mt-6 uppercase ${out ? "bg-gray-200 text-gray-400" : "bg-yellow-400 text-black"}`;
+            addBtn.className = `w-full font-black py-4 rounded-xl mt-6 uppercase ${out ? "bg-gray-200 text-gray-400" : "bg-yellow-400 text-black btn-navidad"}`;
 
             document.getElementById("productModal").classList.add("active");
         }
@@ -389,12 +543,12 @@
                 <div class="product-card flex flex-col" onclick="openProductDetail('${p.id}')">
                     <img src="${p.img || "https://via.placeholder.com/150"}" alt="${p.name || ""}">
                     <div class="p-3">
-                        <h3 class="font-bold text-[10px] uppercase line-clamp-2 h-7">${p.name || ""}</h3>
+                        <h3 class="font-bold text-[10px] uppercase line-clamp-2 h-7 text-red-900">${p.name || ""}</h3>
                         <p class="text-[9px] font-bold ${out ? "text-red-500" : "text-green-600"}">
                             ${isInf ? "DISPONIBLE" : (out ? "AGOTADO" : "STOCK: " + p.stock)}
                         </p>
-                        <p class="text-lg font-black text-slate-900">${p.currency || ""}${p.price || 0}</p>
-                        <button type="button" onclick="event.stopPropagation(); addToCart('${p.id}')" ${out ? "disabled" : ""} class="w-full mt-2 py-2 rounded-lg font-black text-[10px] ${out ? "bg-gray-200 text-gray-400" : "bg-yellow-400"}">AÑADIR</button>
+                        <p class="text-lg font-black text-red-700">${p.currency || ""}${p.price || 0}</p>
+                        <button type="button" onclick="event.stopPropagation(); addToCart('${p.id}')" ${out ? "disabled" : ""} class="w-full mt-2 py-2 rounded-lg font-black text-[10px] ${out ? "bg-gray-200 text-gray-400" : "bg-yellow-400 btn-navidad"}">🎄 AÑADIR</button>
                     </div>
                 </div>`;
             });
@@ -415,7 +569,7 @@
             let sum = {};
             cart.forEach((p, i) => {
                 sum[p.currency] = (sum[p.currency] || 0) + parseFloat(p.price || 0);
-                items.innerHTML += `<div class="flex justify-between bg-gray-50 p-2 rounded text-[10px] border font-bold"><span>${p.name}</span><button type="button" onclick="removeFromCart(${i})" class="text-red-500">✕</button></div>`;
+                items.innerHTML += `<div class="flex justify-between bg-red-50 p-2 rounded text-[10px] border border-red-100 font-bold"><span class="text-red-900">${p.name}</span><button type="button" onclick="removeFromCart(${i})" class="text-red-500">✕</button></div>`;
             });
             let txt = "";
             for (const k in sum) txt += `${k}${sum[k].toFixed(2)} `;
@@ -433,8 +587,8 @@
             }
             const itemsForMsg = [...cart];
             const totalText = document.getElementById("totalContainer").innerText;
-            let msg = `🛍️ *PEDIDO GLOBAL*\n\n` +
-                itemsForMsg.map((p) => `• ${p.name} (${p.currency}${p.price})`).join("\n") +
+            let msg = `🎄 *PEDIDO GLOBAL NAVIDEÑO*\n\n` +
+                itemsForMsg.map((p) => `🎁 ${p.name} (${p.currency}${p.price})`).join("\n") +
                 `\n\n*${totalText}*`;
             const dir = document.getElementById("manualAddress").value.trim();
             if (dir) msg += `\n\n🏠 *DIRECCIÓN:* ${dir}`;
@@ -454,9 +608,9 @@
 
         function renderHistory() {
             const list = document.getElementById("historyList");
-            list.innerHTML = historyData.length ? "" : '<p class="text-center text-gray-400 py-10">Sin historial.</p>';
+            list.innerHTML = historyData.length ? "" : '<p class="text-center text-amber-200/70 py-10">Sin historial de pedidos.</p>';
             historyData.forEach((h) => {
-                list.innerHTML += `<div class="bg-white p-4 rounded-xl border-l-4 border-yellow-500 text-xs shadow-sm mb-2"><p class="font-bold text-gray-400">${h.fecha}</p><p class="font-black mt-1 uppercase">${h.resumen}</p><p class="text-green-600 font-black mt-1">${h.total}</p></div>`;
+                list.innerHTML += `<div class="bg-white/95 p-4 rounded-xl border-l-4 border-red-600 text-xs shadow-md mb-2"><p class="font-bold text-gray-400">${h.fecha}</p><p class="font-black mt-1 uppercase text-red-900">${h.resumen}</p><p class="text-green-700 font-black mt-1">${h.total}</p></div>`;
             });
         }
 
@@ -473,7 +627,7 @@
             if (!tb) return;
             tb.innerHTML = "";
             window.allProducts.forEach((p) => {
-                tb.innerHTML += `<tr class="border-b"><td class="p-2 uppercase font-bold">${p.name}</td><td class="p-2 flex gap-3"><button type="button" onclick="loadToEdit('${p.id}')" class="text-blue-500 font-bold uppercase text-[9px]">Editar</button><button type="button" onclick="deleteFromFirebase('${p.id}')" class="text-red-500 font-bold uppercase text-[9px]">X</button></td></tr>`;
+                tb.innerHTML += `<tr class="border-b border-amber-100"><td class="p-2 uppercase font-bold text-red-900">${p.name}</td><td class="p-2 flex gap-3"><button type="button" onclick="loadToEdit('${p.id}')" class="text-blue-600 font-bold uppercase text-[9px]">Editar</button><button type="button" onclick="deleteFromFirebase('${p.id}')" class="text-red-500 font-bold uppercase text-[9px]">X</button></td></tr>`;
             });
         }
 
